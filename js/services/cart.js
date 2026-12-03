@@ -16,7 +16,7 @@ export class CartService {
     return total;
   }
 
-  addItem(product, quantity = 1) {
+addItem(product, quantity = 1) {
     const existingItem = this.cart.find((item) => item.id === product.id);
 
     if (existingItem) {
@@ -29,6 +29,15 @@ export class CartService {
     }
 
     this.saveCart();
+
+    // MarTech - Ecommerce tracking
+    window.dataLayer = window.dataLayer || [];
+
+    window.dataLayer.push({
+      event: "add_to_cart",
+      event_type: "ecommerce"
+    });
+
     this.notifySubscribers();
   }
 
